@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_extensions',
     'apps.core',
     'apps.users',
     'apps.orders',
@@ -100,6 +101,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/3.2/howto/static-files/
 
 STATIC_URL = '/static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "FirstDjangoDemo/static",
+]
 
 #设置媒体路径
 MEDIA_URL = '/media/'

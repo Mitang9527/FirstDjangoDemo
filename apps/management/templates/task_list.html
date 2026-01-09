@@ -1,0 +1,19 @@
+<!-- task_detail.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Details</title>
+</head>
+<body>
+    <h1>{{ task.name }}</h1>
+    <p>{{ task.description }}</p>
+    <p>Status: {{ task.get_status_display }}</p>
+
+    <h2>Reports</h2>
+    <ul>
+        {% for report in reports %}
+            <li>{{ report.result }} - {{ report.created_at }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

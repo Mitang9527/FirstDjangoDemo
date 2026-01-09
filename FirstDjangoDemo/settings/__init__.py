@@ -27,3 +27,6 @@ try:
     settings = __import__(settings_module, globals(), locals(), [], 0)
 except ImportError as e:
     raise ImportError(f"Cannot import settings module: {settings_module}. {str(e)}")
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'

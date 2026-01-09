@@ -20,7 +20,5 @@ from apps.core import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('admin/', admin.site.urls),
-    path('users/', include('apps.users.urls')),
-    path('orders/', include('apps.orders.urls')),
+    path('users/', include('apps.users.urls'))
 ]
