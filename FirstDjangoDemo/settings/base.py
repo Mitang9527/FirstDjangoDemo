@@ -46,6 +46,8 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+APPEND_SLASH = True  # 默认是 True
+
 ROOT_URLCONF = 'FirstDjangoDemo.urls'
 
 TEMPLATES = [
@@ -117,3 +119,7 @@ SECRET_KEY = 'django-insecure-vfigq^u*jo+2ptxg_gsdkg#f=p#%&&jiretu(=nhbpgz+9r&#0
 DEBUG = True
 
 ALLOWED_HOSTS = []
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'users:dashboard'
+LOGOUT_REDIRECT_URL = 'users:login'

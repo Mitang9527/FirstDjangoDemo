@@ -15,10 +15,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from apps.core import views as core_views
 
 from apps.core import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('users/', include('apps.users.urls'))
+    path('admin/', admin.site.urls),
+    path('', include('apps.core.urls')),
+    path('users/', include('apps.users.urls', namespace='users')),
 ]

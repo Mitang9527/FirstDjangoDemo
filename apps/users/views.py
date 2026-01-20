@@ -2,20 +2,23 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from .forms import RegisterForm
+from django.contrib import messages
 
-def login_view(request):
-    return render(request, 'login.html')
 
 def register(request):
+    success = False
+
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect('login')
+            user = form.save()
+            success = True
+            form = RegisterForm()
     else:
         form = RegisterForm()
-    return render(request, 'register.html', {'form': form})
+
+    return render(request, 'users/register.html', {'form': form, 'success': success})
 
 @login_required
 def dashboard(request):
-    return render(request, 'dashboard.html')
+    return render(request, 'users/dashboard.html')
